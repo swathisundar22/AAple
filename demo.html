@@ -1,0 +1,171 @@
+Here is a **COMPLETE working example** (HTML + JavaScript in one file) showing **multiple DOM events** together.
+You can **copy–paste and run this in your browser**.
+
+---
+
+## ✅ Complete DOM Events Example
+
+### 📌 Events used:
+
+* `click`
+* `dblclick`
+* `keyup`
+* `keydown`
+* `change`
+* `mouseover`
+* `mouseout`
+* `focus`
+* `blur`
+* `submit`
+* `load`
+
+---
+
+### 🔹 Complete Code (HTML + JS)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript DOM Events Example</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+    }
+
+    #box {
+      width: 200px;
+      height: 100px;
+      background-color: lightgray;
+      text-align: center;
+      line-height: 100px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body onload="pageLoaded()">
+
+  <h2>JavaScript DOM Events Example</h2>
+
+  <!-- Click Event -->
+  <button onclick="clickEvent()">Click Me</button>
+
+  <!-- Double Click Event -->
+  <button ondblclick="doubleClickEvent()">Double Click Me</button>
+
+  <br><br>
+
+  <!-- Keyboard Events -->
+  <input type="text" 
+         placeholder="Type something"
+         onkeydown="keyDownEvent()"
+         onkeyup="keyUpEvent()">
+
+  <br><br>
+
+  <!-- Change Event -->
+  <select onchange="changeEvent(this)">
+    <option value="">Select Fruit</option>
+    <option value="Apple">Apple</option>
+    <option value="Banana">Banana</option>
+  </select>
+
+  <br><br>
+
+  <!-- Mouse Events -->
+  <div id="box"
+       onmouseover="mouseOverEvent()"
+       onmouseout="mouseOutEvent()">
+    Hover Me
+  </div>
+
+  <br><br>
+
+  <!-- Focus & Blur -->
+  <input type="text"
+         placeholder="Focus & Blur"
+         onfocus="focusEvent()"
+         onblur="blurEvent()">
+
+  <br><br>
+
+  <!-- Form Submit -->
+  <form onsubmit="submitEvent()">
+    <input type="text" placeholder="Enter name" required>
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    function pageLoaded() {
+      console.log("Page loaded");
+    }
+
+    function clickEvent() {
+      alert("Button clicked");
+    }
+
+    function doubleClickEvent() {
+      alert("Button double clicked");
+    }
+
+    function keyDownEvent() {
+      console.log("Key is pressed down");
+    }
+
+    function keyUpEvent() {
+      console.log("Key is released");
+    }
+
+    function changeEvent(element) {
+      alert("You selected: " + element.value);
+    }
+
+    function mouseOverEvent() {
+      document.getElementById("box").style.backgroundColor = "lightblue";
+    }
+
+    function mouseOutEvent() {
+      document.getElementById("box").style.backgroundColor = "lightgray";
+    }
+
+    function focusEvent() {
+      console.log("Input focused");
+    }
+
+    function blurEvent() {
+      console.log("Input lost focus");
+    }
+
+    function submitEvent(event) {
+      event.preventDefault(); // stop page reload
+      alert("Form submitted successfully");
+    }
+  </script>
+
+</body>
+</html>
+```
+
+---
+
+## 🔥 What You Learned From This
+
+* How **events work**
+* How to handle **mouse, keyboard, form, and page events**
+* How to use `event.preventDefault()`
+* Real **beginner-level full example**
+
+---
+
+### Want Next?
+
+I can also:
+✔ Rewrite this using **addEventListener (best practice)**
+✔ Give **interview questions**
+✔ Give **practice tasks with solutions**
+✔ Explain **event object in detail**
+
+Just tell me 👍
